@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --ink: #1c2430;
+  --muted: #5c6570;
+  --brand: #0e4d4a;
+  --brand-2: #176e68;
+  --accent: #c4622d;
+  --card: #fffdf8;
+  --line: #e2d8c8;
+  --danger: #8d2b2b;
+  --ok: #1f6b45;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--brand); }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+button, input, select, textarea { font: inherit; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 24px;
+  background: var(--brand);
+  color: white;
+}
+.brand { color: white; text-decoration: none; font-family: Georgia, serif; font-size: 1.3rem; }
+.nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.nav a, .nav button { color: white; background: transparent; border: 0; cursor: pointer; text-decoration: none; }
+.page { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.stack { display: grid; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.field { display: grid; gap: 6px; }
+.field input, .field select, .field textarea {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: white;
+}
+.btn {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.btn.secondary { background: var(--brand); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.error { color: var(--danger); }
+.ok { color: var(--ok); }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login-card { width: min(460px, 100%); }
+.demo { font-size: 0.92rem; }
+.status { text-transform: capitalize; }
