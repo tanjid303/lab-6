@@ -1,0 +1,90 @@
+* 5f5a60f (HEAD -> main) fix: resolve the invoice footer conflict markers
+*   75b842f (origin/main, origin/HEAD) Merge pull request #13 from tanjid303/feature/billing-vat-note
+|\  
+| *   ed96132 (origin/feature/billing-vat-note, feature/billing-vat-note) fix: keep both invoice notes after the merge conflict
+| |\  
+| |/  
+|/|   
+* |   1073d9e Merge pull request #14 from tanjid303/feature/billing-currency-label
+|\ \  
+| * | 3c7cc46 (origin/feature/billing-currency-label, feature/billing-currency-label) feat: label invoice amounts as Bangladeshi Taka
+|/ /  
+| * 572c8ca feat: note that VAT is included in the fee
+|/  
+*   45fbf10 Merge pull request #12 from tanjid303/chore/github-actions
+|\  
+| * f11ea8d (origin/chore/github-actions, chore/github-actions) ci: run lint, unit tests, build, and selenium
+|/  
+*   9a15933 Merge pull request #11 from tanjid303/test/selenium-clinic-flows
+|\  
+| * 7be9d92 (origin/test/selenium-clinic-flows, test/selenium-clinic-flows) test: add selenium login, booking, and invoice flows
+|/  
+*   640853a Merge pull request #10 from tanjid303/feature/openapi-swagger
+|\  
+| * 7bffc51 (origin/feature/openapi-swagger, feature/openapi-swagger) feat: publish the OpenAPI spec and Swagger UI (green)
+| * 885681b test: validate handler JSON against OpenAPI (red)
+|/  
+*   e30c178 Merge pull request #9 from tanjid303/feature/clinic-pages
+|\  
+| * d4cef83 (origin/feature/clinic-pages, feature/clinic-pages) feat: add the clinic screens
+| * 7b47938 feat: expose the clinic REST routes
+| * 9fbc7cc feat: seed demo data and wire the service container
+|/  
+* 8f65219 docs: explain the five design patterns and the class diagram
+*   6099391 Merge pull request #8 from tanjid303/feature/reports-summaries
+|\  
+| * b1143a4 (origin/feature/reports-summaries, feature/reports-summaries) feat: add reports and the appointment observer (green)
+| * 9b215d3 test: cover daily and revenue reports (red)
+|/  
+*   64ef910 Merge pull request #7 from tanjid303/feature/billing-discount-strategies
+|\  
+| * e5476c0 (origin/feature/billing-discount-strategies, feature/billing-discount-strategies) feat: generate invoices through the discount policy (green)
+| * d5cf6ab test: cover invoice totals and payments (red)
+| * bd39f7d feat: adapt the bKash SDK behind PaymentGateway (green)
+| * 19710d9 test: cover the bKash payment adapter (red)
+| * 5835c4b feat: add pluggable discount strategies (green)
+| * b1c353a test: cover discount strategies (red)
+|/  
+| * c1cd2c7 (origin/feature/billing-hardcoded-discounts, feature/billing-hardcoded-discounts) feat: compute discounts with inline conditionals
+|/  
+*   e17824f Merge pull request #5 from tanjid303/feature/notifications-channels
+|\  
+| * a873274 (origin/feature/notifications-channels, feature/notifications-channels) feat: subscribe notifications to appointment events (green)
+| * 55aecf7 test: cover notification delivery with mocks (red)
+| * 7778628 feat: add email, sms, and in-app notifiers (green)
+| * 21ddc76 test: cover the notification factory (red)
+|/  
+*   0be654d Merge pull request #4 from tanjid303/feature/appointments-lifecycle
+|\  
+| * 7b978a4 (origin/feature/appointments-lifecycle, feature/appointments-lifecycle) feat: book, reschedule, and cancel appointments (green)
+| * 99acee1 test: cover booking, reschedule, and cancel (red)
+| * eec1625 feat: add appointment events and status rules (green)
+| * 2c1ec7b test: cover the appointment event bus (red)
+|/  
+*   75e33a8 Merge pull request #3 from tanjid303/feature/doctors-schedules
+|\  
+| * 5248e82 (origin/feature/doctors-schedules, feature/doctors-schedules) feat: add doctor schedules and free slots (green)
+| * 7e1502e test: cover doctor slot generation (red)
+|/  
+*   3c3c223 Merge pull request #2 from tanjid303/feature/auth-users
+|\  
+| * 6d934a5 (origin/feature/auth-users, feature/auth-users) feat: implement auth, sessions, and access checks (green)
+| * 40aa145 test: cover login sessions and role checks (red)
+| * 03bc9a1 feat: hash passwords with scrypt (green)
+| * 0fc709b test: cover password hashing (red)
+|/  
+*   bdd8e3a Merge pull request #1 from tanjid303/feature/db-singleton
+|\  
+| * 9dedcb1 (origin/feature/db-singleton, feature/db-singleton) feat: add sqlite connection singleton (green)
+| * 90588a1 test: cover database singleton lifecycle (red)
+|/  
+* ed22970 feat: add the sqlite schema init script
+* 557dfb4 feat: add shared errors, clock helpers, and money math
+* e86b991 docs: record engineering defaults
+* ed63884 docs: add wireframes for the main screens
+* 5e0dac9 docs: add requirements and user stories
+* bbd38fa docs: justify the scrum-lite process model
+* ada1c7a docs: describe setup, demo logins, and architecture
+* d472ae9 chore: configure nuxt, vitest, and eslint
+* 15be89c chore: add package manifest and npm scripts
+* ae72bdc chore: add MIT license and ignore rules

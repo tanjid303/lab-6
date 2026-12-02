@@ -1,0 +1,15 @@
+  chore/github-actions                f11ea8d [origin/chore/github-actions] ci: run lint, unit tests, build, and selenium
+  feature/appointments-lifecycle      7b978a4 [origin/feature/appointments-lifecycle] feat: book, reschedule, and cancel appointments (green)
+  feature/auth-users                  6d934a5 [origin/feature/auth-users] feat: implement auth, sessions, and access checks (green)
+  feature/billing-currency-label      3c7cc46 [origin/feature/billing-currency-label] feat: label invoice amounts as Bangladeshi Taka
+  feature/billing-discount-strategies e5476c0 [origin/feature/billing-discount-strategies] feat: generate invoices through the discount policy (green)
+  feature/billing-hardcoded-discounts c1cd2c7 [origin/feature/billing-hardcoded-discounts] feat: compute discounts with inline conditionals
+  feature/billing-vat-note            ed96132 [origin/feature/billing-vat-note] fix: keep both invoice notes after the merge conflict
+  feature/clinic-pages                d4cef83 [origin/feature/clinic-pages] feat: add the clinic screens
+  feature/db-singleton                9dedcb1 [origin/feature/db-singleton] feat: add sqlite connection singleton (green)
+  feature/doctors-schedules           5248e82 [origin/feature/doctors-schedules] feat: add doctor schedules and free slots (green)
+  feature/notifications-channels      a873274 [origin/feature/notifications-channels] feat: subscribe notifications to appointment events (green)
+  feature/openapi-swagger             7bffc51 [origin/feature/openapi-swagger] feat: publish the OpenAPI spec and Swagger UI (green)
+  feature/reports-summaries           b1143a4 [origin/feature/reports-summaries] feat: add reports and the appointment observer (green)
+* main                                5f5a60f [origin/main: ahead 1] fix: resolve the invoice footer conflict markers
+  test/selenium-clinic-flows          7be9d92 [origin/test/selenium-clinic-flows] test: add selenium login, booking, and invoice flows
