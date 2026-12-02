@@ -1,0 +1,15 @@
+node_modules
+.nuxt
+.output
+dist
+coverage
+data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.eslintcache
+.DS_Store
+*.log
+public/swagger
+.vite
