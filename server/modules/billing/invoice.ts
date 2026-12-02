@@ -10,7 +10,7 @@ import type { PaymentGateway } from './payment/gateway'
 import type { Invoice, Payment } from './types'
 
 export const INVOICE_CURRENCY = 'BDT'
-export const INVOICE_NOTE = 'Payable at the reception desk.'
+export const INVOICE_NOTE = 'Amounts are in Bangladeshi Taka.'
 
 export interface InvoiceView {
   invoice: Invoice
