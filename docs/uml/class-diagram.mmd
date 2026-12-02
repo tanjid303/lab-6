@@ -1,0 +1,95 @@
+classDiagram
+    class DatabaseProvider {
+      -db
+      +getInstance() DatabaseProvider
+      +openMemory() DatabaseProvider
+      +resetForTests()
+    }
+    class AuthService {
+      +login(email, password)
+      +authenticate(token)
+      +logout(token)
+    }
+    class ScheduleService {
+      +listDoctors()
+      +availableSlots(doctorId, date)
+    }
+    class AppointmentService {
+      +book()
+      +reschedule()
+      +cancel()
+      +confirm()
+      +complete()
+    }
+    class AppointmentEventBus {
+      +subscribe(event, handler)
+      +publish(event, appointment)
+    }
+    class NotifierCreator {
+      <<abstract>>
+      +createNotifier() Notifier
+      +send(message)
+    }
+    class EmailNotifierCreator
+    class SmsNotifierCreator
+    class InAppNotifierCreator
+    class NotificationFactory {
+      +register(channel, creator)
+      +create(channel) Notifier
+      +channels()
+    }
+    class AppointmentNotificationSubscriber {
+      +attach(bus)
+    }
+    class ReportSubscriber {
+      +attach(bus)
+    }
+    class DiscountStrategy {
+      <<interface>>
+      +applies(profile, today) bool
+      +discountAmount(subtotal) int
+    }
+    class SeniorDiscount
+    class InsuranceDiscount
+    class LoyaltyDiscount
+    class NoDiscount
+    class DiscountPolicy {
+      +select(profile, today) DiscountStrategy
+    }
+    class InvoiceService {
+      +createForAppointment()
+      +pay(gateway)
+    }
+    class PaymentGateway {
+      <<interface>>
+      +charge(amount, currency, reference)
+    }
+    class BkashSdk {
+      +makePayment(wallet, amountTaka, merchantInvoice)
+    }
+    class BkashPaymentAdapter
+    class ReportService {
+      +daily(date)
+      +revenue(from, to)
+    }
+
+    DatabaseProvider <.. AuthService : uses
+    ScheduleService <-- AppointmentService
+    AppointmentService --> AppointmentEventBus : publish
+    AppointmentEventBus <-- AppointmentNotificationSubscriber : subscribe
+    AppointmentEventBus <-- ReportSubscriber : subscribe
+    NotifierCreator <|-- EmailNotifierCreator
+    NotifierCreator <|-- SmsNotifierCreator
+    NotifierCreator <|-- InAppNotifierCreator
+    NotificationFactory o--> NotifierCreator : factory method
+    AppointmentNotificationSubscriber --> NotificationFactory
+    DiscountStrategy <|.. SeniorDiscount
+    DiscountStrategy <|.. InsuranceDiscount
+    DiscountStrategy <|.. LoyaltyDiscount
+    DiscountStrategy <|.. NoDiscount
+    DiscountPolicy o--> DiscountStrategy
+    InvoiceService --> DiscountPolicy
+    PaymentGateway <|.. BkashPaymentAdapter
+    BkashPaymentAdapter --> BkashSdk : adapts
+    InvoiceService --> PaymentGateway
+    ReportSubscriber --> ReportService
