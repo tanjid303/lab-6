@@ -1,0 +1,471 @@
+openapi: 3.1.0
+info:
+  title: ClinicFlow API
+  version: 1.0.0
+  description: Appointment, billing, notification, and report API for ClinicFlow.
+servers:
+  - url: http://127.0.0.1:3000
+    description: Local server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: cf_session
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: string
+    User:
+      type: object
+      additionalProperties: false
+      required: [id, name, email, phone, role, dateOfBirth, loyaltyPoints, insuranceProvider, doctorId]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        role: { type: string, enum: [admin, doctor, receptionist, patient] }
+        dateOfBirth: { type: [string, 'null'] }
+        loyaltyPoints: { type: integer }
+        insuranceProvider: { type: [string, 'null'] }
+        doctorId: { type: [integer, 'null'] }
+    LoginResponse:
+      type: object
+      additionalProperties: false
+      required: [token, user]
+      properties:
+        token: { type: string }
+        user: { $ref: '#/components/schemas/User' }
+    MeResponse:
+      type: object
+      additionalProperties: false
+      required: [user]
+      properties:
+        user: { $ref: '#/components/schemas/User' }
+    OkResponse:
+      type: object
+      additionalProperties: false
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [ok, service]
+      properties:
+        ok: { type: boolean }
+        service: { type: string }
+    Schedule:
+      type: object
+      additionalProperties: false
+      required: [id, doctorId, weekday, startTime, endTime, slotMinutes]
+      properties:
+        id: { type: integer }
+        doctorId: { type: integer }
+        weekday: { type: integer }
+        startTime: { type: string }
+        endTime: { type: string }
+        slotMinutes: { type: integer }
+    Doctor:
+      type: object
+      additionalProperties: false
+      required: [id, userId, name, email, specialty, fee, schedules]
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        specialty: { type: string }
+        fee: { type: integer }
+        schedules:
+          type: array
+          items: { $ref: '#/components/schemas/Schedule' }
+    DoctorsResponse:
+      type: object
+      additionalProperties: false
+      required: [doctors]
+      properties:
+        doctors:
+          type: array
+          items: { $ref: '#/components/schemas/Doctor' }
+    SlotsResponse:
+      type: object
+      additionalProperties: false
+      required: [doctorId, date, slots]
+      properties:
+        doctorId: { type: integer }
+        date: { type: string }
+        slots:
+          type: array
+          items: { type: string }
+    PatientsResponse:
+      type: object
+      additionalProperties: false
+      required: [patients]
+      properties:
+        patients:
+          type: array
+          items: { $ref: '#/components/schemas/User' }
+    Appointment:
+      type: object
+      additionalProperties: false
+      required: [id, patientId, patientName, doctorId, doctorName, startsAt, status, reason, createdAt, updatedAt, invoiceId]
+      properties:
+        id: { type: integer }
+        patientId: { type: integer }
+        patientName: { type: string }
+        doctorId: { type: integer }
+        doctorName: { type: string }
+        startsAt: { type: string }
+        status: { type: string, enum: [booked, confirmed, completed, cancelled] }
+        reason: { type: string }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+        invoiceId: { type: [integer, 'null'] }
+    AppointmentResponse:
+      type: object
+      additionalProperties: false
+      required: [appointment]
+      properties:
+        appointment: { $ref: '#/components/schemas/Appointment' }
+    AppointmentsResponse:
+      type: object
+      additionalProperties: false
+      required: [appointments]
+      properties:
+        appointments:
+          type: array
+          items: { $ref: '#/components/schemas/Appointment' }
+    Invoice:
+      type: object
+      additionalProperties: false
+      required: [id, appointmentId, patientId, patientName, subtotal, discount, discountCode, total, currency, note, status, createdAt]
+      properties:
+        id: { type: integer }
+        appointmentId: { type: integer }
+        patientId: { type: integer }
+        patientName: { type: string }
+        subtotal: { type: integer }
+        discount: { type: integer }
+        discountCode: { type: string }
+        total: { type: integer }
+        currency: { type: string }
+        note: { type: string }
+        status: { type: string, enum: [unpaid, paid, void] }
+        createdAt: { type: string }
+    Payment:
+      type: object
+      additionalProperties: false
+      required: [id, invoiceId, gateway, externalRef, amount, status, createdAt]
+      properties:
+        id: { type: integer }
+        invoiceId: { type: integer }
+        gateway: { type: string }
+        externalRef: { type: string }
+        amount: { type: integer }
+        status: { type: string }
+        createdAt: { type: string }
+    InvoiceResponse:
+      type: object
+      additionalProperties: false
+      required: [invoice, payments]
+      properties:
+        invoice: { $ref: '#/components/schemas/Invoice' }
+        payments:
+          type: array
+          items: { $ref: '#/components/schemas/Payment' }
+    InvoicesResponse:
+      type: object
+      additionalProperties: false
+      required: [invoices]
+      properties:
+        invoices:
+          type: array
+          items: { $ref: '#/components/schemas/Invoice' }
+    Notification:
+      type: object
+      additionalProperties: false
+      required: [id, userId, channel, subject, body, createdAt, readAt]
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        channel: { type: string }
+        subject: { type: string }
+        body: { type: string }
+        createdAt: { type: string }
+        readAt: { type: [string, 'null'] }
+    NotificationsResponse:
+      type: object
+      additionalProperties: false
+      required: [notifications]
+      properties:
+        notifications:
+          type: array
+          items: { $ref: '#/components/schemas/Notification' }
+    NotificationResponse:
+      type: object
+      additionalProperties: false
+      required: [notification]
+      properties:
+        notification: { $ref: '#/components/schemas/Notification' }
+    ReportEvent:
+      type: object
+      additionalProperties: false
+      required: [id, eventName, appointmentId, happenedAt, detail]
+      properties:
+        id: { type: integer }
+        eventName: { type: string }
+        appointmentId: { type: integer }
+        happenedAt: { type: string }
+        detail: { type: string }
+    DailyReport:
+      type: object
+      additionalProperties: false
+      required: [date, total, active, cancelled, appointments, events]
+      properties:
+        date: { type: string }
+        total: { type: integer }
+        active: { type: integer }
+        cancelled: { type: integer }
+        appointments:
+          type: array
+          items: { $ref: '#/components/schemas/Appointment' }
+        events:
+          type: array
+          items: { $ref: '#/components/schemas/ReportEvent' }
+    RevenueReport:
+      type: object
+      additionalProperties: false
+      required: [from, to, invoiceCount, paidCount, discounts, collected]
+      properties:
+        from: { type: string }
+        to: { type: string }
+        invoiceCount: { type: integer }
+        paidCount: { type: integer }
+        discounts: { type: integer }
+        collected: { type: integer }
+paths:
+  /api/health:
+    get:
+      operationId: health
+      security: []
+      responses:
+        '200':
+          description: Service is up
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthResponse' }
+  /api/auth/login:
+    post:
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Session created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+  /api/auth/logout:
+    post:
+      operationId: logout
+      responses:
+        '200':
+          description: Session cleared
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OkResponse' }
+  /api/auth/me:
+    get:
+      operationId: me
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MeResponse' }
+  /api/doctors:
+    get:
+      operationId: listDoctors
+      responses:
+        '200':
+          description: Doctors and weekly schedules
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DoctorsResponse' }
+  /api/doctors/{id}/slots:
+    get:
+      operationId: doctorSlots
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: date
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Free slots
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SlotsResponse' }
+  /api/patients:
+    get:
+      operationId: listPatients
+      responses:
+        '200':
+          description: Patients
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PatientsResponse' }
+  /api/appointments:
+    get:
+      operationId: listAppointments
+      responses:
+        '200':
+          description: Appointments visible to the caller
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AppointmentsResponse' }
+    post:
+      operationId: bookAppointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [doctorId, date, time]
+              properties:
+                doctorId: { type: integer }
+                patientId: { type: integer }
+                date: { type: string }
+                time: { type: string }
+                reason: { type: string }
+      responses:
+        '200':
+          description: Appointment booked
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AppointmentResponse' }
+  /api/appointments/{id}:
+    patch:
+      operationId: updateAppointment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Appointment updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AppointmentResponse' }
+  /api/invoices:
+    get:
+      operationId: listInvoices
+      responses:
+        '200':
+          description: Invoices
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoicesResponse' }
+    post:
+      operationId: createInvoice
+      responses:
+        '200':
+          description: Invoice created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceResponse' }
+  /api/invoices/{id}:
+    get:
+      operationId: getInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Invoice
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceResponse' }
+  /api/invoices/{id}/pay:
+    post:
+      operationId: payInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Payment result
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceResponse' }
+  /api/notifications:
+    get:
+      operationId: listNotifications
+      responses:
+        '200':
+          description: Notifications
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationsResponse' }
+  /api/notifications/{id}/read:
+    post:
+      operationId: markNotificationRead
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Notification marked read
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationResponse' }
+  /api/reports/daily:
+    get:
+      operationId: dailyReport
+      responses:
+        '200':
+          description: Daily appointments
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DailyReport' }
+  /api/reports/revenue:
+    get:
+      operationId: revenueReport
+      responses:
+        '200':
+          description: Revenue summary
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RevenueReport' }
