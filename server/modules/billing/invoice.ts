@@ -10,7 +10,11 @@ import type { PaymentGateway } from './payment/gateway'
 import type { Invoice, Payment } from './types'
 
 export const INVOICE_CURRENCY = 'BDT'
+<<<<<<< HEAD
+export const INVOICE_NOTE = 'VAT is included in the consultation fee.'
+=======
 export const INVOICE_NOTE = 'Amounts are in Bangladeshi Taka.'
+>>>>>>> origin/main
 
 export interface InvoiceView {
   invoice: Invoice
